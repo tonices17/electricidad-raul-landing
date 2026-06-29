@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electricidad Raul | Electricista en Elche — 24 Horas</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Arial,sans-serif;color:#222}
+:root{--yellow:#f9a825;--yellow-dark:#f57f17;--yellow-light:#ffca28;--dark:#0a0a00;--dark2:#111100}
+nav{position:fixed;top:0;width:100%;z-index:1000;background:rgba(8,8,0,0.97);backdrop-filter:blur(10px);padding:14px 40px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(249,168,37,0.25)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-icon{font-size:26px}
+.nav-logo-text{color:#fff;font-size:1.1rem;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.nav-logo-text span{color:var(--yellow)}
+.nav-cta{background:var(--yellow);color:#000;padding:10px 22px;border-radius:4px;text-decoration:none;font-weight:800;font-size:0.9rem;transition:all 0.3s;text-transform:uppercase;letter-spacing:0.5px}
+.nav-cta:hover{background:var(--yellow-light);transform:translateY(-1px)}
+.hero{min-height:100vh;background:linear-gradient(135deg,#080800 0%,#111100 60%,#0a0a00 100%);display:flex;align-items:center;padding:100px 40px 60px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;right:0;width:600px;height:100%;background:radial-gradient(ellipse at 80% 40%,rgba(249,168,37,0.1) 0%,transparent 65%)}
+.hero::after{content:'⚡';position:absolute;right:4%;top:50%;transform:translateY(-50%);font-size:18rem;opacity:0.05;line-height:1}
+.hero-content{max-width:640px;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(249,168,37,0.12);border:1px solid rgba(249,168,37,0.4);color:var(--yellow);padding:7px 18px;border-radius:3px;font-size:0.8rem;margin-bottom:28px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.hero h1{font-size:3.1rem;color:#fff;font-weight:800;line-height:1.15;margin-bottom:20px}
+.hero h1 span{color:var(--yellow)}
+.hero p{color:#888;font-size:1.1rem;line-height:1.7;margin-bottom:36px}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:52px}
+.btn-yellow{background:var(--yellow);color:#000;padding:15px 34px;border-radius:4px;text-decoration:none;font-weight:800;font-size:0.95rem;transition:all 0.3s;text-transform:uppercase;letter-spacing:1px;box-shadow:0 4px 20px rgba(249,168,37,0.35)}
+.btn-yellow:hover{background:var(--yellow-light);transform:translateY(-2px);box-shadow:0 8px 30px rgba(249,168,37,0.5)}
+.btn-outline{background:transparent;color:#fff;padding:15px 34px;border-radius:4px;text-decoration:none;font-weight:600;font-size:0.95rem;border:1px solid rgba(255,255,255,0.2);transition:all 0.3s;text-transform:uppercase;letter-spacing:1px}
+.btn-outline:hover{border-color:var(--yellow);color:var(--yellow)}
+.hero-stats{display:flex;gap:44px;flex-wrap:wrap}
+.stat{text-align:center}
+.stat-num{font-size:2rem;font-weight:800;color:var(--yellow)}
+.stat-label{color:#555;font-size:0.8rem;margin-top:4px;text-transform:uppercase;letter-spacing:1px}
+section{padding:80px 40px}
+.section-label{text-align:center;color:var(--yellow-dark);font-size:0.75rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+.section-title{font-size:2.2rem;font-weight:800;text-align:center;margin-bottom:12px;color:#111}
+.section-title-light{font-size:2.2rem;font-weight:800;text-align:center;margin-bottom:12px;color:#fff}
+.section-sub{text-align:center;color:#666;font-size:1rem;max-width:580px;margin:0 auto 50px;line-height:1.6}
+.yellow-line{width:60px;height:3px;background:var(--yellow);margin:0 auto 20px}
+.servicios{background:#fffde7}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;max-width:1100px;margin:0 auto;background:#ffe082;border:1px solid #ffe082}
+.service-card{background:#fff;padding:36px 28px;text-align:center;transition:all 0.3s;position:relative;overflow:hidden}
+.service-card::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:3px;background:var(--yellow);transform:scaleX(0);transition:transform 0.3s}
+.service-card:hover::after{transform:scaleX(1)}
+.service-card:hover{background:#fffde7}
+.service-icon{font-size:2.5rem;margin-bottom:16px}
+.service-card h3{font-size:1rem;color:#111;font-weight:700;margin-bottom:8px;text-transform:uppercase;letter-spacing:1px}
+.service-card p{color:#777;font-size:0.88rem;line-height:1.5}
+.porque{background:linear-gradient(135deg,#0a0a00,#1a1400)}
+.porque-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0;max-width:1100px;margin:0 auto}
+.porque-item{padding:36px 32px;border:1px solid rgba(249,168,37,0.12);transition:all 0.3s}
+.porque-item:hover{background:rgba(249,168,37,0.06);border-color:rgba(249,168,37,0.35)}
+.porque-num{font-size:3rem;font-weight:800;color:rgba(249,168,37,0.18);line-height:1;margin-bottom:12px}
+.porque-item h3{color:#fff;font-size:1rem;font-weight:700;margin-bottom:10px;text-transform:uppercase;letter-spacing:1px}
+.porque-item p{color:#555;font-size:0.9rem;line-height:1.6}
+.resenas{background:#fff}
+.resenas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;max-width:1100px;margin:0 auto}
+.resena-card{background:#fffde7;border:1px solid #ffe082;padding:30px;transition:all 0.3s}
+.resena-card:hover{border-color:var(--yellow);box-shadow:0 8px 30px rgba(249,168,37,0.12)}
+.resena-stars{color:#f9a825;font-size:1rem;margin-bottom:14px;letter-spacing:2px}
+.resena-text{color:#444;line-height:1.7;font-style:italic;margin-bottom:18px;font-size:0.95rem}
+.resena-author{display:flex;align-items:center;gap:12px}
+.resena-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--yellow-dark),var(--yellow));display:flex;align-items:center;justify-content:center;color:#000;font-weight:800;font-size:0.9rem}
+.resena-name{font-weight:700;color:#111;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.5px}
+.resena-via{color:#aaa;font-size:0.78rem;margin-top:2px}
+.resena-badge{background:rgba(249,168,37,0.15);color:var(--yellow-dark);padding:4px 12px;border-radius:3px;font-size:0.75rem;font-weight:700;text-transform:uppercase;margin-left:auto}
+.info-section{background:#fffde7}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:1100px;margin:0 auto}
+@media(max-width:768px){.info-grid{grid-template-columns:1fr}}
+.horario-card{background:#fff;border:1px solid #ffe082;padding:36px}
+.horario-card h3{font-size:1rem;color:#111;font-weight:700;margin-bottom:24px;text-transform:uppercase;letter-spacing:2px;display:flex;align-items:center;gap:10px}
+.horario-card h3 span{color:var(--yellow-dark)}
+.horario-item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #fff9c4}
+.horario-item:last-child{border-bottom:none}
+.horario-day{color:#555;font-weight:500;font-size:0.9rem}
+.horario-time{color:var(--yellow-dark);font-weight:700;font-size:0.9rem}
+.horario-24{color:#f57f17;font-weight:800;font-size:0.9rem}
+.contact-info{margin-top:28px;padding-top:28px;border-top:1px solid #ffe082}
+.contact-item{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.contact-icon{font-size:1.2rem;width:32px;text-align:center}
+.contact-text{color:#444;font-size:0.9rem}
+.map-container{overflow:hidden;height:450px;border:1px solid #ffe082}
+.map-container iframe{width:100%;height:100%;border:none}
+.cta-final{background:linear-gradient(135deg,var(--dark),#1a1400);text-align:center;padding:90px 40px;border-top:1px solid rgba(249,168,37,0.2)}
+.cta-label{color:var(--yellow);font-size:0.75rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:16px}
+.cta-final h2{font-size:2.5rem;color:#fff;font-weight:800;margin-bottom:16px}
+.cta-final p{color:#666;font-size:1rem;margin-bottom:40px;max-width:520px;margin-left:auto;margin-right:auto;line-height:1.7}
+.cta-final-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn-yellow-lg{background:var(--yellow);color:#000;padding:17px 40px;border-radius:4px;text-decoration:none;font-weight:800;font-size:1rem;transition:all 0.3s;text-transform:uppercase;letter-spacing:1px;box-shadow:0 4px 20px rgba(249,168,37,0.35)}
+.btn-yellow-lg:hover{background:var(--yellow-light);transform:translateY(-2px)}
+.btn-outline-yellow{background:transparent;color:var(--yellow);padding:17px 40px;border-radius:4px;text-decoration:none;font-weight:600;font-size:1rem;border:1px solid rgba(249,168,37,0.4);transition:all 0.3s;text-transform:uppercase;letter-spacing:1px}
+.btn-outline-yellow:hover{background:rgba(249,168,37,0.1);border-color:var(--yellow)}
+.urgencia-banner{background:var(--yellow);padding:16px 40px;text-align:center}
+.urgencia-banner p{color:#000;font-weight:800;font-size:1rem;letter-spacing:0.5px}
+footer{background:#040400;color:#333;text-align:center;padding:28px 40px;font-size:0.85rem;border-top:1px solid #111100}
+footer strong{color:var(--yellow)}
+footer a{color:var(--yellow);text-decoration:none}
+.whatsapp-btn{position:fixed;bottom:28px;right:28px;z-index:9999;background:#25d366;color:#fff;border-radius:50%;width:60px;height:60px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,0.5);transition:all 0.3s;animation:pulse 2s infinite}
+.whatsapp-btn:hover{transform:scale(1.15)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,0.5)}70%{box-shadow:0 0 0 14px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+@media(max-width:768px){.hero h1{font-size:2.1rem}.hero::after{display:none}section{padding:60px 20px}nav{padding:12px 20px}.hero{padding:100px 20px 60px}}
+</style>
+</head>
+<body>
+<div class="urgencia-banner"><p>⚡ SERVICIO 24 HORAS · URGENCIAS ELÉCTRICAS · LLAMAR AL 633 50 19 04</p></div>
+<nav>
+  <a href="#" class="nav-logo"><span class="nav-logo-icon">⚡</span><span class="nav-logo-text">Electricidad <span>Raul</span></span></a>
+  <a href="tel:633501904" class="nav-cta">📞 Llamar 24h</a>
+</nav>
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">⚡ Electricista de confianza · 24 horas · Elche</div>
+    <h1>Tu electricista<br><span>disponible 24/7</span></h1>
+    <p>Electricidad Raul — electricista profesional en Elche con valoración perfecta de 5 estrellas. Urgencias, instalaciones y reparaciones con rapidez y garantía.</p>
+    <div class="hero-btns">
+      <a href="tel:633501904" class="btn-yellow">📞 Llamar — 633 50 19 04</a>
+      <a href="#servicios" class="btn-outline">Ver servicios ↓</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">5.0★</div><div class="stat-label">Valoración Google</div></div>
+      <div class="stat"><div class="stat-num">15+</div><div class="stat-label">Reseñas perfectas</div></div>
+      <div class="stat"><div class="stat-num">24h</div><div class="stat-label">Disponible</div></div>
+    </div>
+  </div>
+</section>
+<section class="servicios" id="servicios">
+  <div class="section-label">Lo que hacemos</div>
+  <h2 class="section-title">Servicios Eléctricos</h2>
+  <div class="yellow-line"></div>
+  <p class="section-sub">Instalaciones, reparaciones y urgencias eléctricas en Elche y alrededores. Rapidez, seguridad y garantía en cada trabajo.</p>
+  <div class="services-grid">
+    <div class="service-card"><div class="service-icon">⚡</div><h3>Urgencias 24h</h3><p>Disponible las 24 horas del día para cualquier emergencia eléctrica. Tiempo de respuesta rápido.</p></div>
+    <div class="service-card"><div class="service-icon">🏠</div><h3>Instalaciones Domésticas</h3><p>Instalación completa o parcial de electricidad en viviendas, pisos y chalets.</p></div>
+    <div class="service-card"><div class="service-icon">🏢</div><h3>Instalaciones Comerciales</h3><p>Electricidad para locales, oficinas y negocios. Proyectos de cualquier envergadura.</p></div>
+    <div class="service-card"><div class="service-icon">💡</div><h3>Iluminación LED</h3><p>Sustitución de luminarias por LED de bajo consumo. Ahorra en tu factura eléctrica.</p></div>
+    <div class="service-card"><div class="service-icon">🔌</div><h3>Cuadros Eléctricos</h3><p>Revisión, actualización y reparación de cuadros eléctricos. Cumplimiento de la normativa vigente.</p></div>
+    <div class="service-card"><div class="service-icon">🔧</div><h3>Reparaciones y Averías</h3><p>Detección y reparación de cualquier avería eléctrica. Diagnóstico preciso y solución rápida.</p></div>
+  </div>
+</section>
+<section class="porque">
+  <div class="section-label" style="color:var(--yellow)">Por qué elegirnos</div>
+  <h2 class="section-title-light">5 estrellas, sin excepciones</h2>
+  <div class="yellow-line" style="background:var(--yellow);margin-bottom:40px"></div>
+  <div class="porque-grid">
+    <div class="porque-item"><div class="porque-num">01</div><h3>Disponible 24/7</h3><p>Las averías eléctricas no avisan. Por eso estamos disponibles en todo momento, incluso festivos.</p></div>
+    <div class="porque-item"><div class="porque-num">02</div><h3>Valoración Perfecta</h3><p>5.0 estrellas en Google. Cada cliente queda satisfecho con el trabajo. Sin excepciones.</p></div>
+    <div class="porque-item"><div class="porque-num">03</div><h3>Electricista Certificado</h3><p>Trabajo con todas las garantías legales. Boletín eléctrico incluido cuando es necesario.</p></div>
+    <div class="porque-item"><div class="porque-num">04</div><h3>Precio Transparente</h3><p>Presupuesto previo gratuito y sin compromiso. Sabrás el precio antes de empezar el trabajo.</p></div>
+  </div>
+</section>
+<section class="resenas">
+  <div class="section-label">5 estrellas siempre</div>
+  <h2 class="section-title">Lo que dicen los clientes</h2>
+  <div class="yellow-line"></div>
+  <p class="section-sub">Valoración perfecta de 5 estrellas en Google. Esto es lo que cuentan:</p>
+  <div class="resenas-grid">
+    <div class="resena-card"><div class="resena-stars">★★★★★</div><p class="resena-text">"Buen electricista, formal y puntual. Lo recomiendo. Vino rápido a solucionar una avería y lo dejó todo perfecto. Precio muy razonable."</p><div class="resena-author"><div class="resena-avatar">M</div><div><div class="resena-name">Miguel A.</div><div class="resena-via">Reseña en Google</div></div><span class="resena-badge">5★</span></div></div>
+    <div class="resena-card"><div class="resena-stars">★★★★★</div><p class="resena-text">"Excelente profesional. Llegó en menos de una hora y solucionó el problema en seguida. Muy limpio en el trabajo y precio justo. Volveré a llamarle."</p><div class="resena-author"><div class="resena-avatar">C</div><div><div class="resena-name">Carmen L.</div><div class="resena-via">Reseña en Google</div></div><span class="resena-badge">5★</span></div></div>
+    <div class="resena-card"><div class="resena-stars">★★★★★</div><p class="resena-text">"Llamé por una urgencia a las 10 de la noche y vino sin problema. Resolvió la avería y me explicó qué había pasado. Muy profesional y de confianza."</p><div class="resena-author"><div class="resena-avatar">F</div><div><div class="resena-name">Fernando P.</div><div class="resena-via">Reseña en Google</div></div><span class="resena-badge">5★</span></div></div>
+  </div>
+  <div style="text-align:center;margin-top:36px"><a href="https://maps.google.com" target="_blank" style="color:var(--yellow-dark);font-weight:700;text-decoration:none;font-size:0.9rem;letter-spacing:1px;text-transform:uppercase;">Ver las reseñas en Google Maps →</a></div>
+</section>
+<section class="info-section">
+  <div class="section-label">Contacta</div>
+  <h2 class="section-title">Llámanos ahora</h2>
+  <div class="yellow-line"></div>
+  <p class="section-sub">Electricista en Elche disponible 24 horas. Urgencias atendidas de inmediato.</p>
+  <div class="info-grid">
+    <div class="horario-card">
+      <h3><span>⚡</span> Disponibilidad</h3>
+      <div class="horario-item"><span class="horario-day">Lunes a Viernes</span><span class="horario-24">24 horas ⚡</span></div>
+      <div class="horario-item"><span class="horario-day">Sábado</span><span class="horario-24">24 horas ⚡</span></div>
+      <div class="horario-item"><span class="horario-day">Domingo</span><span class="horario-24">24 horas ⚡</span></div>
+      <div class="horario-item"><span class="horario-day">Festivos</span><span class="horario-24">24 horas ⚡</span></div>
+      <div class="contact-info">
+        <div class="contact-item"><span class="contact-icon">📍</span><span class="contact-text">C. Antonio García Torres · Elche (Alicante)</span></div>
+        <div class="contact-item"><span class="contact-icon">📞</span><span class="contact-text"><a href="tel:633501904" style="color:var(--yellow-dark);font-weight:700;text-decoration:none;">633 50 19 04</a></span></div>
+        <div class="contact-item"><span class="contact-icon">💬</span><span class="contact-text"><a href="https://wa.me/34633501904" style="color:var(--yellow-dark);font-weight:700;text-decoration:none;">WhatsApp directo</a></span></div>
+      </div>
+    </div>
+    <div class="map-container"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3148.5!2d-0.6975!3d38.2630!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzjCsDE1JzQ2LjgiTiAwwrA0MScxMC41Ilc!5e0!3m2!1ses!2ses!4v1700000000000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+  </div>
+</section>
+<section class="cta-final">
+  <div class="cta-label">¿Tienes una avería?</div>
+  <h2>Llama ahora — 24 horas ⚡</h2>
+  <p>No esperes. Las averías eléctricas son urgentes. Llámanos ahora y estaremos en tu domicilio lo antes posible.</p>
+  <div class="cta-final-btns">
+    <a href="tel:633501904" class="btn-yellow-lg">📞 Llamar — 633 50 19 04</a>
+    <a href="https://wa.me/34633501904" class="btn-outline-yellow">💬 WhatsApp</a>
+  </div>
+</section>
+<footer><p>&copy; 2024 <strong>Electricidad Raul</strong> · Elche (Alicante) · <a href="tel:633501904">633 50 19 04</a> · Disponible 24h</p></footer>
+<a href="https://wa.me/34633501904" class="whatsapp-btn" target="_blank">💬</a>
+</body>
+</html>
